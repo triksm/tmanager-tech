@@ -36,6 +36,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.plaf.basic.BasicButtonUI;
 
 public class MainFrame extends JFrame {
     private static final Color AZUL_ESCURO = new Color(22, 50, 79);
@@ -103,6 +104,8 @@ public class MainFrame extends JFrame {
 
     private JButton navButton(String texto, String card, int tecla) {
         JButton button = new JButton(texto);
+        button.setUI(new BasicButtonUI());
+        button.setOpaque(true);
         button.setAlignmentX(Component.LEFT_ALIGNMENT);
         button.setMaximumSize(new Dimension(Integer.MAX_VALUE, 44));
         button.setHorizontalAlignment(SwingConstants.LEFT);
@@ -342,6 +345,8 @@ public class MainFrame extends JFrame {
 
     private JButton primaryButton(String text) {
         JButton button = new JButton(text);
+        button.setUI(new BasicButtonUI());
+        button.setOpaque(true);
         button.setBackground(AZUL);
         button.setForeground(Color.WHITE);
         button.setFont(button.getFont().deriveFont(Font.BOLD));
