@@ -86,13 +86,15 @@ public class DadosBanco {
     }
 
     public void atualizarStatus(int idOrdem, StatusOrdem status) {
-        String sql = "UPDATE ordem_servico SET status = ? WHERE id_ordem = ?";
+        String sql = "UPDATE ordem_servico SET status = ? WHERE id_ordem = ? "
+                + "AND (? <> 'ENTREGUE' OR status = 'FINALIZADA')";
         try (Connection conexao = ConnectionFactory.abrir();
              PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setString(1, status.name());
             comando.setInt(2, idOrdem);
+            comando.setString(3, status.name());
             if (comando.executeUpdate() == 0) {
-                throw new BancoException("A ordem selecionada não foi encontrada.", null);
+                throw new BancoException("Ordem não encontrada ou entrega sem finalização prévia.", null);
             }
         } catch (SQLException ex) {
             throw erro("Não foi possível atualizar o status.", ex);
